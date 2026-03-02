@@ -46,7 +46,7 @@ export const servicesData = {
     description:
       "تعتبر خدمة التمريض المنزلي في Nabd Alhayaat نظام رعاية متكامل يهدف إلى توفير رعاية طبية آمنة ومخصصة داخل المنزل مع التركيز على راحة المريض النفسية والجسدية.",
     image:
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop",
+      "/images/photo2.jpg",
     scopes: [
       "إدارة الأدوية والمحاليل الوريدية",
       "العناية المتقدمة بالجروح والضمادات",
@@ -121,7 +121,7 @@ export const servicesData = {
     description:
       "خدمة سحب عينات وتحاليل طبية منزلية بأعلى معايير التعقيم مع سرعة في استلام النتائج.",
     image:
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1200&auto=format&fit=crop",
+      "/images/photo3.jpg",
     scopes: [
       "صورة دم كاملة (CBC)",
       "تحاليل السكر والدهون",
@@ -156,7 +156,7 @@ export const servicesData = {
     description:
       "نظام رعاية وقائي وعلاجي متكامل يوفر طبيب عائلة متابع للأسرة على مدار الساعة.",
     image:
-      "https://images.unsplash.com/photo-1607746882042-944635dfe10e?q=80&w=1200&auto=format&fit=crop",
+      "/images/photo1.jpg",
     scopes: [
       "استشارات فورية أونلاين",
       "إدارة الأمراض المزمنة",
