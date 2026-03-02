@@ -1,17 +1,10 @@
-import { Cairo } from "next/font/google";
+import dynamic from "next/dynamic";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { config } from "@fortawesome/fontawesome-svg-core";
-import "@fortawesome/fontawesome-svg-core/styles.css";
-import FloatingContactButtons from "./components/FloatingContactButtons";
 import Script from "next/script";
-config.autoAddCss = false;
 
-const cairo = Cairo({
-  subsets: ["arabic"],
-  weight: ["400", "600", "700"],
-});
+const FloatingContactButtons = dynamic(() => import("./components/FloatingContactButtons"));
 
 export const metadata = {
   title: {
@@ -20,22 +13,21 @@ export const metadata = {
   },
   description:
     "شركة نبض الحياة تقدم خدمات طبية منزلية متكاملة في مصر تشمل التمريض المنزلي، رعاية كبار السن، التحاليل المنزلية، والأشعة المنزلية بأعلى جودة.",
-  
+
   keywords: [
     "رعاية منزلية",
     "تمريض منزلي",
     "رعاية كبار السن",
     "تحاليل منزلية",
     "أشعة منزلية",
-    "خدمات طبية منزلية في مصر"
+    "خدمات طبية منزلية في مصر",
   ],
 
   metadataBase: new URL("https://nabdalhayaat.com"),
 
   openGraph: {
     title: "نبض الحياة للرعاية المنزلية",
-    description:
-      "أفضل خدمات الرعاية الطبية المنزلية في مصر.",
+    description: "أفضل خدمات الرعاية الطبية المنزلية في مصر.",
     url: "https://nabdalhayaat.com",
     siteName: "نبض الحياة",
     locale: "ar_EG",
@@ -56,7 +48,7 @@ export const metadata = {
     description: "خدمات طبية منزلية متكاملة في مصر.",
     images: ["/images/logo.jpg"],
   },
-// Favicon
+
   icons: {
     icon: "/favicon.ico",
   },
@@ -65,34 +57,33 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-<body className={cairo.className}>
-  <Navbar />
-  {children}
-  <Footer />
-  <FloatingContactButtons />
+      <body className="font-[Tahoma]">
+        <Navbar />
+        {children}
+        <Footer />
+        <FloatingContactButtons />
 
-  <Script
-    id="schema-medical"
-    type="application/ld+json"
-    strategy="afterInteractive"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "MedicalBusiness",
-        name: "نبض الحياة للرعاية المنزلية",
-        url: "https://nabdalhayaat.com",
-        logo: "https://nabdalhayaat.com/images/logo.jpg",
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+20XXXXXXXXXX",
-          contactType: "customer service",
-          areaServed: "EG",
-        },
-      }),
-    }}
-  />
-</body>
-
+        <Script
+          id="schema-medical"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "MedicalBusiness",
+              name: "نبض الحياة للرعاية المنزلية",
+              url: "https://nabdalhayaat.com",
+              logo: "https://nabdalhayaat.com/images/logo.jpg",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+20XXXXXXXXXX",
+                contactType: "customer service",
+                areaServed: "EG",
+              },
+            }),
+          }}
+        />
+      </body>
     </html>
   );
 }
