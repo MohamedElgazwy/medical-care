@@ -20,22 +20,21 @@ export const metadata = {
   },
   description:
     "شركة نبض الحياة تقدم خدمات طبية منزلية متكاملة في مصر تشمل التمريض المنزلي، رعاية كبار السن، التحاليل المنزلية، والأشعة المنزلية بأعلى جودة.",
-  
+
   keywords: [
     "رعاية منزلية",
     "تمريض منزلي",
     "رعاية كبار السن",
     "تحاليل منزلية",
     "أشعة منزلية",
-    "خدمات طبية منزلية في مصر"
+    "خدمات طبية منزلية في مصر",
   ],
 
   metadataBase: new URL("https://nabdalhayaat.com"),
 
   openGraph: {
     title: "نبض الحياة للرعاية المنزلية",
-    description:
-      "أفضل خدمات الرعاية الطبية المنزلية في مصر.",
+    description: "أفضل خدمات الرعاية الطبية المنزلية في مصر.",
     url: "https://nabdalhayaat.com",
     siteName: "نبض الحياة",
     locale: "ar_EG",
@@ -56,7 +55,7 @@ export const metadata = {
     description: "خدمات طبية منزلية متكاملة في مصر.",
     images: ["/images/logo.jpg"],
   },
-// Favicon
+  // Favicon
   icons: {
     icon: "/favicon.ico",
   },
@@ -65,34 +64,50 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-<body className={cairo.className}>
-  <Navbar />
-  {children}
-  <Footer />
-  <FloatingContactButtons />
+      <body className={cairo.className}>
+        <Navbar />
+        {children}
+        <Footer />
+        <FloatingContactButtons />
 
-  <Script
-    id="schema-medical"
-    type="application/ld+json"
-    strategy="afterInteractive"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "MedicalBusiness",
-        name: "نبض الحياة للرعاية المنزلية",
-        url: "https://nabdalhayaat.com",
-        logo: "https://nabdalhayaat.com/images/logo.jpg",
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+20XXXXXXXXXX",
-          contactType: "customer service",
-          areaServed: "EG",
-        },
-      }),
-    }}
-  />
-</body>
+        <Script
+          id="schema-medical"
+          type="application/ld+json"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "MedicalBusiness",
+              name: "نبض الحياة للرعاية المنزلية",
+              url: "https://nabdalhayaat.com",
+              logo: "https://nabdalhayaat.com/images/logo.jpg",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+201024193594",
+                contactType: "customer service",
+                areaServed: "EG",
+              },
+            }),
+          }}
+        />
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=AW-17985320440"
+              strategy="afterInteractive"
+            />
 
+            <Script id="google-ads-gtag" strategy="afterInteractive">
+              {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17985320440');
+  `}
+            </Script>
+          </>
+        )}
+      </body>
     </html>
   );
 }
