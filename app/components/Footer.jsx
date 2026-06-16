@@ -7,6 +7,7 @@ import {
 import {
   faFacebook,
   faInstagram,
+  faWhatsapp, // تم إضافة استيراد أيقونة الواتساب هنا
 } from "@fortawesome/free-brands-svg-icons";
 
 export default function Footer() {
@@ -128,9 +129,23 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="text-center text-sm text-gray-500 border-t py-4">
-        جميع الحقوق محفوظة © 2026 – Nabd Alhayaat للرعاية الصحية المنزلية
+      {/* Bottom Bar + حقوق المطور */}
+      <div className="border-t border-slate-200 py-6 flex flex-col items-center gap-3 text-center bg-slate-50/50">
+        <div className="text-sm text-gray-500 font-medium">
+          جميع الحقوق محفوظة © {new Date().getFullYear()} – Nabd Alhayaat للرعاية الصحية المنزلية
+        </div>
+        
+        {/* حقوق التطوير الخاصة بك */}
+        <a 
+          href="https://wa.me/218910819777" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          title="تواصل مع المطور عبر واتساب"
+          className="text-xs text-slate-500 hover:text-blue-700 font-bold flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-slate-100 transition-colors cursor-pointer group"
+        >
+          <span>تم تصميم وتطوير الموقع بواسطة شركة Rakmanha - رقمنها</span>
+          <FontAwesomeIcon icon={faWhatsapp} className="text-sm text-green-600 group-hover:text-blue-600 transition-colors" />
+        </a>
       </div>
     </footer>
   );
