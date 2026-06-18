@@ -5,7 +5,7 @@ import Image from "next/image";
 import { servicesData } from "@/app/data/services";
 import WhyChooseUs from "@/app/components/WhyChooseUs";
 import Reveal from "@/app/components/Reveal";
-import CounterNumbers from "../components/CounterNumbers";
+import StatsCounters from "../components/StatsCounters";
 
 export default function ServicesPage() {
   const services = Object.entries(servicesData);
@@ -61,7 +61,7 @@ export default function ServicesPage() {
       </section>
 
       <WhyChooseUs />
-      <CounterNumbers />
+      <StatsCounters />
     </main>
   );
 }

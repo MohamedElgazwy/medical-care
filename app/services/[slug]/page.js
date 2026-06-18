@@ -5,7 +5,7 @@ import CallButtons from "@/app/components/CallButtons";
 import WhyChooseUs from "@/app/components/WhyChooseUs";
 import { servicesData } from "@/app/data/services";
 import Reveal from "@/app/components/Reveal";
-import CounterNumbers from "@/app/components/CounterNumbers";
+import StatsCounters from "@/app/components/StatsCounters";
 
 /* ===========================
    Static Generation (SEO Boost)
@@ -122,7 +122,7 @@ export default async function ServicePage({ params }) {
         </section>
 
         <WhyChooseUs />
-        <CounterNumbers />
+        <StatsCounters />
 
         {/* FINAL CTA */}
         <section className="py-20 bg-blue-50 text-center">

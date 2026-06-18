@@ -69,6 +69,7 @@ export default function ArticlesPage() {
                 width={500}
                 height={300}
                 loading="lazy"
+                 sizes="(max-width: 768px) 100vw, 500px"
                 className="w-full h-52 object-cover"
               />
 
